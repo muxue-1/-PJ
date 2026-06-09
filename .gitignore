@@ -1,0 +1,8 @@
+.DS_Store
+.env
+reports/
+__pycache__/
+*.pyc
+course-showcase/node_modules/
+course-showcase/dist/
+course-showcase/*.tsbuildinfo

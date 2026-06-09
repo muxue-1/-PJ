@@ -1,0 +1,239 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  background: #fafaf7;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #fafaf7;
+}
+
+button,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  background: #080808;
+  color: #fafaf7;
+}
+
+@layer components {
+  .black-card,
+  .result-card {
+    @apply rounded-[2rem] border border-white/10 bg-ink/90 text-chalk shadow-card backdrop-blur-xl;
+  }
+
+  .result-card {
+    @apply flex flex-col p-5 sm:p-6 lg:p-7;
+  }
+
+  .logic-card {
+    @apply border border-ink/20 bg-white/75 p-5 shadow-hard backdrop-blur-md sm:p-6;
+  }
+
+  .panel-title-row {
+    @apply flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.2em] text-zinc-200;
+  }
+
+  .field-label {
+    @apply text-xs font-semibold uppercase tracking-[0.24em] text-zinc-400;
+  }
+
+  .field-heading {
+    @apply flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400;
+  }
+
+  .input-area {
+    @apply min-h-[210px] flex-1 resize-none rounded-[1.5rem] border border-white/10 bg-white/[0.06] p-4 text-base leading-7 text-zinc-50 outline-none transition placeholder:text-zinc-600 focus:border-white/40 focus:bg-white/[0.09] sm:min-h-[240px];
+  }
+
+  .primary-button,
+  .secondary-button {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-40;
+  }
+
+  .primary-button {
+    @apply bg-chalk text-ink hover:-translate-y-0.5 hover:bg-white;
+  }
+
+  .secondary-button {
+    @apply border border-white/10 text-zinc-300 hover:border-white/30 hover:text-white;
+  }
+
+  .example-button {
+    @apply rounded-2xl border border-white/10 bg-white/[0.04] p-3 text-left transition hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/[0.08];
+  }
+
+  .result-section {
+    @apply border-b border-white/10 py-5;
+  }
+
+  .evidence-chip {
+    @apply rounded-full border border-white/20 bg-white/[0.08] px-3 py-1.5 text-xs font-semibold text-zinc-100;
+  }
+
+  .risk-badge {
+    @apply rounded-full border px-3 py-1.5 font-mono text-xs font-bold tracking-[0.18em];
+  }
+
+  .score-dial {
+    @apply grid h-16 w-16 place-items-center rounded-full border border-white/20 bg-white/[0.06] font-mono text-lg font-bold text-white;
+  }
+
+  .risk-meter {
+    @apply h-3 overflow-hidden rounded-full border border-white/20 bg-white/[0.08];
+  }
+
+  .risk-meter-fill {
+    @apply block h-full rounded-full transition-all duration-500 ease-out;
+  }
+
+  .idle-state {
+    @apply flex flex-col items-start gap-4 rounded-[1.6rem] border border-white/10 bg-white/[0.04] p-6 text-zinc-300;
+  }
+
+  .idle-state h2 {
+    @apply text-2xl font-semibold tracking-[-0.04em] text-white;
+  }
+
+  .idle-state p {
+    @apply max-w-md text-sm leading-6 text-zinc-400;
+  }
+
+  .note-card {
+    @apply flex items-center gap-2 border border-ink/20 bg-white/70 px-4 py-3 text-sm font-semibold text-ink backdrop-blur;
+  }
+}
+
+.risk-low {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f4f4ee;
+}
+
+.risk-medium {
+  border-color: rgba(255, 255, 255, 0.35);
+  background: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.18) 0 5px, rgba(255, 255, 255, 0.05) 5px 10px);
+  color: #ffffff;
+}
+
+.risk-high {
+  border-color: rgba(255, 255, 255, 0.5);
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.34) 0 7px, rgba(255, 255, 255, 0.08) 7px 10px);
+  color: #ffffff;
+}
+
+.micro-grid {
+  min-height: 86px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1.5rem;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.geometric-background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.geo-grid {
+  position: absolute;
+  inset: -20px;
+  opacity: 0.42;
+  background-image:
+    linear-gradient(rgba(8, 8, 8, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(8, 8, 8, 0.07) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(circle at 50% 34%, black, transparent 74%);
+}
+
+.geo-circle,
+.geo-line,
+.geo-block {
+  position: absolute;
+  border: 1px solid rgba(8, 8, 8, 0.16);
+}
+
+.geo-circle {
+  border-radius: 999px;
+}
+
+.geo-circle-one {
+  width: 360px;
+  height: 360px;
+  right: -110px;
+  top: 10%;
+}
+
+.geo-circle-two {
+  width: 180px;
+  height: 180px;
+  left: 4%;
+  bottom: 9%;
+}
+
+.geo-line-one {
+  width: 1px;
+  height: 560px;
+  left: 10%;
+  top: 2%;
+  transform: rotate(34deg);
+}
+
+.geo-line-two {
+  width: 620px;
+  height: 1px;
+  right: 4%;
+  bottom: 18%;
+  transform: rotate(-12deg);
+}
+
+.geo-block-one {
+  width: 96px;
+  height: 96px;
+  left: 46%;
+  top: 12%;
+  background: rgba(8, 8, 8, 0.04);
+}
+
+.geo-block-two {
+  width: 132px;
+  height: 48px;
+  right: 16%;
+  bottom: 8%;
+  background: rgba(8, 8, 8, 0.05);
+}
+
+@media (max-width: 768px) {
+  .geo-circle-one {
+    width: 240px;
+    height: 240px;
+    right: -150px;
+  }
+
+  .geo-line-one,
+  .geo-line-two,
+  .geo-block-one {
+    display: none;
+  }
+}
